@@ -11,9 +11,9 @@ from datetime import datetime
 
 import matplotlib
 matplotlib.use("Agg")
-from datetime import datetime
-
 import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "sans-serif"
+plt.rcParams["font.sans-serif"] = ["Arial", "DejaVu Sans"]
 import pandas as pd
 import streamlit as st
 
@@ -41,10 +41,10 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
-
+      html, body, [class*="css"], button, input, select, textarea, h1, h2, h3, h4, p, div, span, label {
+        font-family: Arial, Helvetica, sans-serif !important;
+      }
       html, body, [class*="css"] {
-        font-family: 'Inter', 'Quicksand', 'Segoe UI', sans-serif;
         color: #3B1D2A;
       }
 
@@ -92,7 +92,7 @@ st.markdown(
         flex-shrink: 0;
       }
       .fb-brand-title {
-        font-family: 'Quicksand', 'Inter', sans-serif;
+        font-family: Arial, Helvetica, sans-serif !important;
         font-size: 1.32rem;
         font-weight: 700;
         color: #831843;
@@ -101,7 +101,6 @@ st.markdown(
       }
       .fb-brand-sub {
         font-size: 0.86rem;
-        color: #9D4EDD;
         color: #9D174D;
         opacity: 0.8;
         margin: 0.15rem 0 0 0;
