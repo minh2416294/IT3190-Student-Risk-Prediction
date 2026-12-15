@@ -25,11 +25,11 @@ from src.predictor import (
 )
 
 # ==============================================================================
-# CẤU HÌNH TRANG & GIAO DIỆN PHONG CÁCH FACEBOOK THÂN THIỆN (FB LIGHT MODE)
+# CẤU HÌNH TRANG & GIAO DIỆN HỒNG PASTEL DỄ THƯƠNG, THÂN THIỆN
 # ==============================================================================
 st.set_page_config(
-    page_title="StudentCare • IT3190 Nhóm 8",
-    page_icon="🎓",
+    page_title="StudentCare 🌸 IT3190 Nhóm 8",
+    page_icon="🌸",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -37,31 +37,32 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
 
       html, body, [class*="css"] {
-        font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
-        color: #050505;
+        font-family: 'Inter', 'Quicksand', 'Segoe UI', sans-serif;
+        color: #3B1D2A;
       }
 
-      /* Nền xám xanh dịu đặc trưng của Facebook */
+      /* Nền hồng pastel dịu ngọt */
       .stApp {
-        background-color: #F0F2F5;
+        background: linear-gradient(180deg, #FFF1F6 0%, #FCE7F3 100%);
       }
 
-      /* Sidebar trắng sạch giống thanh shortcut bên trái Facebook */
+      /* Sidebar trắng hồng nhẹ nhàng */
       section[data-testid="stSidebar"] {
-        background-color: #FFFFFF;
-        border-right: 1px solid #DADDE1;
+        background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F8 100%);
+        border-right: 1px solid #FBCFE8;
       }
 
-      /* Top Navbar giống thanh header Facebook */
+      /* Top Navbar thân thiện kiểu mạng xã hội tông hồng pastel */
       .fb-navbar {
         background: #FFFFFF;
-        border-radius: 12px;
-        padding: 0.9rem 1.35rem;
+        border: 1px solid #FBCFE8;
+        border-radius: 16px;
+        padding: 0.95rem 1.4rem;
         margin-bottom: 1rem;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 4px 16px rgba(236, 72, 153, 0.10);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -71,31 +72,34 @@ st.markdown(
       .fb-brand {
         display: flex;
         align-items: center;
-        gap: 0.85rem;
+        gap: 0.9rem;
       }
       .fb-logo {
-        width: 46px;
-        height: 46px;
+        width: 48px;
+        height: 48px;
         border-radius: 50%;
-        background: #1877F2;
+        background: linear-gradient(135deg, #F472B6 0%, #EC4899 100%);
         color: #FFFFFF;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.45rem;
-        box-shadow: 0 2px 6px rgba(24, 119, 242, 0.35);
+        font-size: 1.5rem;
+        box-shadow: 0 3px 10px rgba(236, 72, 153, 0.35);
         flex-shrink: 0;
       }
       .fb-brand-title {
-        font-size: 1.25rem;
-        font-weight: 800;
-        color: #050505;
+        font-family: 'Quicksand', 'Inter', sans-serif;
+        font-size: 1.32rem;
+        font-weight: 700;
+        color: #831843;
         margin: 0;
-        line-height: 1.2;
+        line-height: 1.25;
       }
       .fb-brand-sub {
         font-size: 0.86rem;
-        color: #65676B;
+        color: #9D4EDD;
+        color: #9D174D;
+        opacity: 0.8;
         margin: 0.15rem 0 0 0;
       }
       .fb-nav-pills {
@@ -104,38 +108,32 @@ st.markdown(
         flex-wrap: wrap;
       }
       .fb-pill {
-        background: #E7F3FF;
-        color: #1877F2;
+        background: #FCE7F3;
+        color: #BE185D;
+        border: 1px solid #F9A8D4;
         font-size: 0.8rem;
-        font-weight: 600;
-        padding: 0.35rem 0.8rem;
+        font-weight: 700;
+        padding: 0.35rem 0.85rem;
         border-radius: 999px;
       }
-      .fb-pill-gray {
-        background: #F0F2F5;
-        color: #050505;
+      .fb-pill-soft {
+        background: #FFF5F8;
+        color: #831843;
+        border: 1px solid #FBCFE8;
         font-size: 0.8rem;
         font-weight: 600;
-        padding: 0.35rem 0.8rem;
+        padding: 0.35rem 0.85rem;
         border-radius: 999px;
       }
 
-      /* Thẻ trắng kiểu Facebook Feed Post */
-      .fb-card {
-        background: #FFFFFF;
-        border-radius: 12px;
-        padding: 1rem 1.2rem;
-        margin-bottom: 0.9rem;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
-      }
-
-      /* Thẻ hồ sơ sinh viên đang nhập (giống Profile Header mini của Facebook) */
+      /* Thẻ hồ sơ sinh viên mini */
       .fb-profile-bar {
         background: #FFFFFF;
-        border-radius: 12px;
-        padding: 0.9rem 1.2rem;
-        margin-bottom: 0.9rem;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        border: 1px solid #FBCFE8;
+        border-radius: 16px;
+        padding: 0.9rem 1.25rem;
+        margin-bottom: 0.95rem;
+        box-shadow: 0 3px 12px rgba(236, 72, 153, 0.08);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -145,29 +143,29 @@ st.markdown(
       .fb-profile-left {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        gap: 0.8rem;
       }
       .fb-avatar {
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
         border-radius: 50%;
-        background: #E7F3FF;
-        color: #1877F2;
+        background: #FCE7F3;
+        color: #DB2777;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.35rem;
-        border: 2px solid #1877F2;
+        font-size: 1.4rem;
+        border: 2px solid #F472B6;
         flex-shrink: 0;
       }
       .fb-profile-name {
         font-size: 0.98rem;
         font-weight: 700;
-        color: #050505;
+        color: #831843;
       }
       .fb-profile-meta {
         font-size: 0.8rem;
-        color: #65676B;
+        color: #6B4F5B;
       }
       .fb-stats-row {
         display: flex;
@@ -175,34 +173,36 @@ st.markdown(
         gap: 0.5rem;
       }
       .fb-stat-chip {
-        background: #F0F2F5;
-        border-radius: 10px;
-        padding: 0.4rem 0.75rem;
+        background: #FFF5F8;
+        border: 1px solid #FBCFE8;
+        border-radius: 12px;
+        padding: 0.42rem 0.8rem;
         text-align: center;
         min-width: 105px;
       }
       .fb-stat-chip-label {
         font-size: 0.72rem;
-        color: #65676B;
+        color: #9D174D;
         font-weight: 600;
       }
       .fb-stat-chip-val {
         font-size: 0.96rem;
         font-weight: 700;
-        color: #050505;
+        color: #3B1D2A;
       }
 
-      /* Thẻ model trong sidebar kiểu menu Facebook */
+      /* Thẻ model trong sidebar */
       .fb-side-card {
-        background: #F0F2F5;
-        border-radius: 12px;
+        background: #FFF0F6;
+        border: 1px solid #FBCFE8;
+        border-radius: 14px;
         padding: 0.85rem 0.95rem;
         margin: 0.45rem 0 0.75rem 0;
       }
       .fb-side-title {
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         font-weight: 700;
-        color: #1877F2;
+        color: #BE185D;
         margin-bottom: 0.5rem;
       }
       .fb-kpi-grid {
@@ -212,120 +212,130 @@ st.markdown(
       }
       .fb-kpi-box {
         background: #FFFFFF;
-        border-radius: 8px;
+        border: 1px solid #FCE7F3;
+        border-radius: 10px;
         padding: 0.45rem 0.6rem;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.06);
       }
       .fb-kpi-lbl {
         font-size: 0.72rem;
-        color: #65676B;
+        color: #6B4F5B;
       }
       .fb-kpi-num {
         font-size: 1.0rem;
         font-weight: 700;
-        color: #050505;
+        color: #3B1D2A;
       }
-      .fb-kpi-blue {
-        color: #1877F2;
+      .fb-kpi-pink {
+        color: #DB2777;
       }
 
       /* Thẻ kết quả dự đoán thân thiện */
       .fb-result-banner {
         background: #FFFFFF;
-        border-radius: 12px;
+        border: 1px solid #FBCFE8;
+        border-radius: 16px;
         padding: 1.15rem 1.35rem;
         margin-bottom: 0.9rem;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 14px rgba(236, 72, 153, 0.08);
         border-left: 6px solid;
       }
-      .fb-res-green { border-left-color: #31A24C; }
+      .fb-res-green { border-left-color: #22C55E; }
       .fb-res-amber { border-left-color: #F59E0B; }
-      .fb-res-red   { border-left-color: #E41E3F; }
+      .fb-res-red   { border-left-color: #EF4444; }
 
       .fb-status-badge {
         display: inline-block;
-        padding: 0.28rem 0.75rem;
+        padding: 0.28rem 0.8rem;
         border-radius: 999px;
         font-size: 0.82rem;
         font-weight: 700;
         margin-bottom: 0.45rem;
       }
-      .fb-badge-green { background: #E6F4EA; color: #1E7E34; }
+      .fb-badge-green { background: #DCFCE7; color: #15803D; }
       .fb-badge-amber { background: #FEF3C7; color: #B45309; }
       .fb-badge-red   { background: #FEE2E2; color: #B91C1C; }
 
-      /* 3 thẻ xác suất kiểu Reaction Card */
+      /* 3 thẻ xác suất */
       .fb-prob-card {
         background: #FFFFFF;
-        border-radius: 12px;
+        border: 1px solid #FBCFE8;
+        border-radius: 14px;
         padding: 0.85rem 1rem;
         text-align: center;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 2px 8px rgba(236, 72, 153, 0.07);
       }
       .fb-prob-lbl {
         font-size: 0.84rem;
         font-weight: 600;
-        color: #65676B;
+        color: #6B4F5B;
       }
       .fb-prob-val {
         font-size: 1.5rem;
         font-weight: 800;
         margin-top: 0.15rem;
       }
-      .val-green { color: #31A24C; }
+      .val-green { color: #16A34A; }
       .val-amber { color: #D97706; }
-      .val-red   { color: #E41E3F; }
+      .val-red   { color: #DC2626; }
 
       /* Lưu ý thân thiện */
       .fb-notice {
-        background: #E7F3FF;
-        border-radius: 10px;
+        background: #FFF0F6;
+        border: 1px solid #F9A8D4;
+        border-radius: 12px;
         padding: 0.75rem 0.95rem;
         font-size: 0.83rem;
-        color: #1877F2;
+        color: #831843;
         line-height: 1.45;
       }
 
-      /* Tabs kiểu thanh điều hướng Facebook */
+      /* Container trắng bo tròn */
+      div[data-testid="stVerticalBlockBorderWrapper"] {
+        background: #FFFFFF;
+        border-radius: 16px !important;
+        border-color: #FBCFE8 !important;
+      }
+
+      /* Tabs kiểu pill hồng pastel dễ thương */
       .stTabs [data-baseweb="tab-list"] {
         gap: 0.35rem;
         background: #FFFFFF;
-        padding: 0.35rem 0.5rem;
-        border-radius: 12px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        padding: 0.38rem 0.5rem;
+        border-radius: 14px;
+        border: 1px solid #FBCFE8;
+        box-shadow: 0 2px 8px rgba(236, 72, 153, 0.06);
       }
       .stTabs [data-baseweb="tab"] {
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 0.5rem 0.95rem;
         font-weight: 600;
-        color: #65676B;
+        color: #6B4F5B;
         background: transparent;
       }
       .stTabs [data-baseweb="tab"]:hover {
-        background: #F0F2F5;
-        color: #050505;
+        background: #FFF1F6;
+        color: #BE185D;
       }
       .stTabs [aria-selected="true"] {
-        background: #E7F3FF !important;
-        color: #1877F2 !important;
+        background: #FCE7F3 !important;
+        color: #BE185D !important;
       }
 
-      /* Nút bấm màu xanh Facebook thân thiện */
+      /* Nút bấm màu hồng dâu pastel nổi bật */
       .stButton > button[kind="primary"] {
-        background-color: #1877F2 !important;
-        border-color: #1877F2 !important;
+        background: linear-gradient(135deg, #F472B6 0%, #EC4899 100%) !important;
+        border: none !important;
         color: #FFFFFF !important;
-        border-radius: 8px !important;
+        border-radius: 12px !important;
         font-weight: 700 !important;
-        padding: 0.55rem 1.2rem !important;
-        box-shadow: 0 2px 6px rgba(24, 119, 242, 0.25);
+        padding: 0.58rem 1.25rem !important;
+        box-shadow: 0 4px 12px rgba(236, 72, 153, 0.30);
       }
       .stButton > button[kind="primary"]:hover {
-        background-color: #166FE5 !important;
-        border-color: #166FE5 !important;
+        background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%) !important;
       }
       .stButton > button {
-        border-radius: 8px !important;
+        border-radius: 12px !important;
         font-weight: 600 !important;
       }
     </style>
@@ -368,7 +378,7 @@ FEATURE_GROUPS = [
         "📚 Học vụ",
         [
             ("gpa_score_avg", "Điểm GPA trung bình hiện tại", "Nhập theo thang 4.0 (Việt Nam) hoặc thang 100; hệ thống tự quy đổi sang thang 100 khi dự đoán."),
-            ("gpa_score_trend", "Biến thiên điểm GPA (-90 đến +99)", "Âm: điểm giảm so với đầu kỳ | Dương: điểm tăng."),
+            ("gpa_score_trend", "Biến thiên điểm GPA", "Âm: điểm giảm so với đầu kỳ | Dương: điểm tăng (thang 4.0: -3.99 đến +3.99)."),
             ("pass_rate", "Tỷ lệ môn / tín chỉ đạt yêu cầu (0–1)", "Ví dụ 0.85 tương ứng qua 85% số môn đăng ký."),
             ("first_assessment_score", "Điểm bài đánh giá đầu kỳ (0–100)", "Điểm kiểm tra / đánh giá đầu tiên trong kỳ (thang 100)."),
             ("study_hours_per_week", "Số giờ tự học mỗi tuần", "Thời lượng tự học trung bình hằng tuần (giờ)."),
@@ -432,6 +442,14 @@ def gpa_4_to_100(val_4: float) -> float:
     return round(max(0.0, min(100.0, float(val_4) * 25.0)), 2)
 
 
+def trend_100_to_4(val_100: float) -> float:
+    return round(max(-3.99, min(3.99, float(val_100) / 25.0)), 2)
+
+
+def trend_4_to_100(val_4: float) -> float:
+    return round(max(-100.0, min(100.0, float(val_4) * 25.0)), 2)
+
+
 def init_form_state(feature_stats: dict):
     if "active_profile_label" not in st.session_state:
         st.session_state["active_profile_label"] = "Hồ sơ mặc định (thống kê Train Full)"
@@ -444,6 +462,8 @@ def init_form_state(feature_stats: dict):
             st.session_state[key] = int(val) if col in INT_FEATURE_COLS else float(val)
     if "feat_gpa_scale_4" not in st.session_state:
         st.session_state["feat_gpa_scale_4"] = gpa_100_to_4(st.session_state["feat_gpa_score_avg"])
+    if "feat_gpa_trend_4" not in st.session_state:
+        st.session_state["feat_gpa_trend_4"] = trend_100_to_4(st.session_state["feat_gpa_score_trend"])
 
 
 def apply_feature_values(values_dict: dict, profile_label: str):
@@ -451,6 +471,7 @@ def apply_feature_values(values_dict: dict, profile_label: str):
         val = values_dict[col]
         st.session_state[f"feat_{col}"] = int(val) if col in INT_FEATURE_COLS else float(val)
     st.session_state["feat_gpa_scale_4"] = gpa_100_to_4(values_dict["gpa_score_avg"])
+    st.session_state["feat_gpa_trend_4"] = trend_100_to_4(values_dict["gpa_score_trend"])
     st.session_state["active_profile_label"] = profile_label
     st.session_state.pop("last_prediction", None)
 
@@ -469,13 +490,21 @@ def on_gpa_100_change():
     st.session_state["feat_gpa_scale_4"] = gpa_100_to_4(st.session_state["feat_gpa_score_avg"])
 
 
+def on_trend_4_change():
+    st.session_state["feat_gpa_score_trend"] = trend_4_to_100(st.session_state["feat_gpa_trend_4"])
+
+
+def on_trend_100_change():
+    st.session_state["feat_gpa_trend_4"] = trend_100_to_4(st.session_state["feat_gpa_score_trend"])
+
+
 # ==============================================================================
-# BIỂU ĐỒ SẠCH & THÂN THIỆN
+# BIỂU ĐỒ SẠCH & HÀI HÒA VỚI TÔNG HỒNG PASTEL
 # ==============================================================================
 def plot_probability_chart(probabilities: dict):
     labels = ["Green\n(An toàn)", "Amber\n(Cảnh báo sớm)", "Red\n(Nguy cơ cao)"]
     values = [probabilities[c] * 100.0 for c in CLASS_NAMES]
-    colors = ["#31A24C", "#F59E0B", "#E41E3F"]
+    colors = ["#22C55E", "#F59E0B", "#EF4444"]
 
     fig, ax = plt.subplots(figsize=(6.0, 3.4), dpi=140)
     fig.patch.set_facecolor("#FFFFFF")
@@ -491,17 +520,17 @@ def plot_probability_chart(probabilities: dict):
             va="bottom",
             fontsize=10.5,
             fontweight="bold",
-            color="#050505",
+            color="#3B1D2A",
         )
     ax.set_ylim(0, 114)
-    ax.set_ylabel("Xác suất (%)", fontsize=9.5, fontweight="bold", color="#65676B")
-    ax.set_title("Biểu đồ xác suất dự đoán 3 mức cảnh báo", fontsize=11, fontweight="bold", color="#050505", pad=12)
-    ax.grid(axis="y", linestyle="--", alpha=0.35, color="#CCD0D5", zorder=0)
+    ax.set_ylabel("Xác suất (%)", fontsize=9.5, fontweight="bold", color="#831843")
+    ax.set_title("Biểu đồ xác suất dự đoán 3 mức cảnh báo", fontsize=11, fontweight="bold", color="#831843", pad=12)
+    ax.grid(axis="y", linestyle="--", alpha=0.4, color="#FBCFE8", zorder=0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#DADDE1")
-    ax.spines["bottom"].set_color("#DADDE1")
-    ax.tick_params(colors="#65676B", labelsize=9.5)
+    ax.spines["left"].set_color("#F9A8D4")
+    ax.spines["bottom"].set_color("#F9A8D4")
+    ax.tick_params(colors="#6B4F5B", labelsize=9.5)
     plt.tight_layout()
     return fig
 
@@ -509,7 +538,7 @@ def plot_probability_chart(probabilities: dict):
 def plot_models_comparison_chart(metrics_models: dict):
     names = list(metrics_models.keys())
     actual_f1 = [metrics_models[m]["actual_retrained"]["macro_f1"] for m in names]
-    colors = ["#1877F2", "#4299E1", "#60A5FA", "#93C5FD", "#CBD5E1"]
+    colors = ["#EC4899", "#F472B6", "#FB7185", "#C084FC", "#F9A8D4"]
 
     fig, ax = plt.subplots(figsize=(7.5, 3.5), dpi=140)
     fig.patch.set_facecolor("#FFFFFF")
@@ -518,19 +547,19 @@ def plot_models_comparison_chart(metrics_models: dict):
     y_pos = list(range(len(names)))
     ax.barh(y_pos, actual_f1, color=colors[: len(names)], height=0.55, edgecolor="none", zorder=3)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(names, fontsize=9.5, fontweight="bold", color="#050505")
+    ax.set_yticklabels(names, fontsize=9.5, fontweight="bold", color="#3B1D2A")
     ax.invert_yaxis()
     ax.set_xlim(0.84, 0.96)
-    ax.set_xlabel("Test Macro-F1 (thực tế sau huấn luyện lại)", fontsize=9.5, fontweight="bold", color="#65676B")
-    ax.set_title("So sánh Macro-F1 thực tế của 5 mô hình trên tập Test (57,398 mẫu)", fontsize=11, fontweight="bold", color="#050505", pad=10)
+    ax.set_xlabel("Test Macro-F1 (thực tế sau huấn luyện lại)", fontsize=9.5, fontweight="bold", color="#831843")
+    ax.set_title("So sánh Macro-F1 thực tế của 5 mô hình trên tập Test (57,398 mẫu)", fontsize=11, fontweight="bold", color="#831843", pad=10)
     for i, v in enumerate(actual_f1):
-        ax.text(v + 0.0015, i, f"{v:.4f}", va="center", fontsize=9.5, fontweight="bold", color="#050505")
-    ax.grid(axis="x", linestyle="--", alpha=0.35, color="#CCD0D5", zorder=0)
+        ax.text(v + 0.0015, i, f"{v:.4f}", va="center", fontsize=9.5, fontweight="bold", color="#3B1D2A")
+    ax.grid(axis="x", linestyle="--", alpha=0.4, color="#FBCFE8", zorder=0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#DADDE1")
-    ax.spines["bottom"].set_color("#DADDE1")
-    ax.tick_params(colors="#65676B", labelsize=9.5)
+    ax.spines["left"].set_color("#F9A8D4")
+    ax.spines["bottom"].set_color("#F9A8D4")
+    ax.tick_params(colors="#6B4F5B", labelsize=9.5)
     plt.tight_layout()
     return fig
 
@@ -549,13 +578,13 @@ def main():
     init_form_state(feature_stats)
 
     # --------------------------------------------------------------------------
-    # TOP NAVBAR PHONG CÁCH FACEBOOK
+    # TOP NAVBAR HỒNG PASTEL DỄ THƯƠNG
     # --------------------------------------------------------------------------
     st.markdown(
         """
         <div class="fb-navbar">
           <div class="fb-brand">
-            <div class="fb-logo">🎓</div>
+            <div class="fb-logo">🌸</div>
             <div>
               <div class="fb-brand-title">StudentCare • Cảnh báo sớm Căng thẳng & Nguy cơ Học tập</div>
               <div class="fb-brand-sub">Bài tập lớn IT3190 — Nhóm 8, Trường CNTT&TT (SoICT), Đại học Bách khoa Hà Nội</div>
@@ -563,7 +592,7 @@ def main():
           </div>
           <div class="fb-nav-pills">
             <span class="fb-pill">🤖 5 Mô hình ML</span>
-            <span class="fb-pill-gray">📊 286,987 Hồ sơ</span>
+            <span class="fb-pill-soft">🌷 286,987 Hồ sơ</span>
           </div>
         </div>
         """,
@@ -571,7 +600,7 @@ def main():
     )
 
     # --------------------------------------------------------------------------
-    # SIDEBAR THÂN THIỆN KIỂU MENU FACEBOOK
+    # SIDEBAR THÂN THIỆN
     # --------------------------------------------------------------------------
     with st.sidebar:
         st.markdown("### 🤖 Chọn mô hình dự đoán")
@@ -592,11 +621,11 @@ def main():
         st.markdown(
             f"""
             <div class="fb-side-card">
-              <div class="fb-side-title">Hiệu năng thực tế — {selected_model}</div>
+              <div class="fb-side-title">✨ Hiệu năng thực tế — {selected_model}</div>
               <div class="fb-kpi-grid">
                 <div class="fb-kpi-box">
                   <div class="fb-kpi-lbl">Test Macro-F1</div>
-                  <div class="fb-kpi-num fb-kpi-blue">{actual_m['macro_f1']:.4f}</div>
+                  <div class="fb-kpi-num fb-kpi-pink">{actual_m['macro_f1']:.4f}</div>
                 </div>
                 <div class="fb-kpi-box">
                   <div class="fb-kpi-lbl">Test Accuracy</div>
@@ -611,7 +640,7 @@ def main():
                   <div class="fb-kpi-num">{actual_m['macro_roc_auc']:.4f}</div>
                 </div>
               </div>
-              <div style="font-size:0.75rem;color:#65676B;margin-top:0.5rem;">
+              <div style="font-size:0.75rem;color:#6B4F5B;margin-top:0.5rem;">
                 Tham khảo báo cáo PDF: Macro-F1 = <b>{ref_m['test_macro_f1']:.4f}</b>
               </div>
             </div>
@@ -641,7 +670,7 @@ def main():
         st.markdown(
             """
             <div class="fb-notice">
-              <b>💡 Lưu ý thân thiện:</b> Kết quả từ mô hình chỉ là <b>gợi ý hỗ trợ sớm</b> cho cố vấn học tập,
+              <b>🌷 Lưu ý thân thiện:</b> Kết quả từ mô hình chỉ là <b>gợi ý hỗ trợ sớm</b> cho cố vấn học tập,
               <b>không phải</b> chẩn đoán tâm lý hay kết luận chắc chắn về tình trạng sinh viên.
             </div>
             """,
@@ -657,14 +686,15 @@ def main():
     # TAB 1: NHẬP DỮ LIỆU & DỰ ĐOÁN
     # ==========================================================================
     with tab_predict:
-        # Thanh hồ sơ sinh viên kiểu Profile Card mini
         cur_gpa_100 = float(st.session_state["feat_gpa_score_avg"])
         cur_gpa_4 = gpa_100_to_4(cur_gpa_100)
+        cur_trend_4 = trend_100_to_4(float(st.session_state["feat_gpa_score_trend"]))
         cur_pass = float(st.session_state["feat_pass_rate"]) * 100.0
         cur_burnout = float(st.session_state["feat_burnout_score"])
         cur_stress = float(st.session_state["feat_stress_level_scale"])
         gender_code = int(st.session_state["feat_gender_encoded"])
         avatar_icon = "👩‍🎓" if gender_code == 0 else ("👨‍🎓" if gender_code == 1 else "🧑‍🎓")
+        trend_sign = "+" if cur_trend_4 > 0 else ""
 
         st.markdown(
             f"""
@@ -679,7 +709,7 @@ def main():
               <div class="fb-stats-row">
                 <div class="fb-stat-chip">
                   <div class="fb-stat-chip-label">🎯 GPA (4.0)</div>
-                  <div class="fb-stat-chip-val">{cur_gpa_4:.2f} / 4.00</div>
+                  <div class="fb-stat-chip-val">{cur_gpa_4:.2f} ({trend_sign}{cur_trend_4:.2f})</div>
                 </div>
                 <div class="fb-stat-chip">
                   <div class="fb-stat-chip-label">📈 Qua môn</div>
@@ -699,18 +729,18 @@ def main():
             unsafe_allow_html=True,
         )
 
-        # 6 tab nhập 32 đặc trưng trong thẻ trắng sạch
+        # 6 tab nhập 32 đặc trưng
         group_tabs = st.tabs([g[0] for g in FEATURE_GROUPS])
         for g_tab, (g_title, fields) in zip(group_tabs, FEATURE_GROUPS):
             with g_tab:
                 with st.container(border=True):
                     if "Học vụ" in g_title:
                         st.radio(
-                            "Thang điểm nhập GPA hiện tại",
+                            "Thang điểm nhập GPA & Biến thiên GPA",
                             options=["Thang 4.0 (Việt Nam)", "Thang 100 (Gốc dữ liệu)"],
                             horizontal=True,
                             key="gpa_scale_mode",
-                            help="Chọn Thang 4.0 để nhập GPA quen thuộc tại Việt Nam (0.00–4.00); hệ thống tự quy đổi sang thang 100 (× 25) khi dự đoán.",
+                            help="Chọn Thang 4.0 để nhập GPA (0.00–4.00) và Biến thiên GPA (-3.99 đến +3.99); hệ thống tự quy đổi sang thang 100 (× 25) khi dự đoán.",
                         )
 
                     cols_ui = st.columns(2)
@@ -729,7 +759,7 @@ def main():
                                         format="%.2f",
                                         key="feat_gpa_scale_4",
                                         on_change=on_gpa_4_change,
-                                        help="Nhập GPA theo thang 4.0 phổ biến tại đại học Việt Nam. Hệ thống tự quy đổi sang thang 100 (GPA × 25) để đưa vào mô hình.",
+                                        help="Nhập GPA theo thang 4.0 phổ biến tại đại học Việt Nam. Hệ thống tự quy đổi sang thang 100 (GPA × 25).",
                                     )
                                     st.caption(
                                         f"↳ Tự động quy đổi cho mô hình: **{st.session_state['feat_gpa_score_avg']:.2f} / 100**"
@@ -747,6 +777,35 @@ def main():
                                     )
                                     st.caption(
                                         f"↳ Tương đương thang 4.0 Việt Nam: **{st.session_state['feat_gpa_scale_4']:.2f} / 4.00**"
+                                    )
+                            elif col_name == "gpa_score_trend":
+                                if st.session_state["gpa_scale_mode"] == "Thang 4.0 (Việt Nam)":
+                                    st.number_input(
+                                        "Biến thiên điểm GPA (thang 4.0: -3.99 đến +3.99)",
+                                        min_value=-3.99,
+                                        max_value=3.99,
+                                        step=0.05,
+                                        format="%.2f",
+                                        key="feat_gpa_trend_4",
+                                        on_change=on_trend_4_change,
+                                        help="Độ tăng hoặc giảm GPA so với đầu kỳ trên thang 4.0 (âm: giảm điểm, dương: tăng điểm). Hệ thống tự quy đổi × 25 sang thang 100.",
+                                    )
+                                    st.caption(
+                                        f"↳ Tự động quy đổi cho mô hình: **{st.session_state['feat_gpa_score_trend']:+.2f} / 100**"
+                                    )
+                                else:
+                                    st.number_input(
+                                        "Biến thiên điểm GPA (thang 100: -100 đến +100)",
+                                        min_value=-100.0,
+                                        max_value=100.0,
+                                        step=0.5,
+                                        format="%.2f",
+                                        key=key,
+                                        on_change=on_trend_100_change,
+                                        help=help_text,
+                                    )
+                                    st.caption(
+                                        f"↳ Tương đương thang 4.0 Việt Nam: **{st.session_state['feat_gpa_trend_4']:+.2f} / 4.00**"
                                     )
                             elif col_name == "gender_encoded":
                                 st.selectbox(
@@ -795,11 +854,12 @@ def main():
         st.markdown("")
         btn_col1, _ = st.columns([2.2, 4.4])
         with btn_col1:
-            predict_clicked = st.button("🚀 Dự đoán mức cảnh báo (Predict)", type="primary", width="stretch")
+            predict_clicked = st.button("✨ Dự đoán mức cảnh báo (Predict)", type="primary", width="stretch")
 
         if predict_clicked:
             if st.session_state["gpa_scale_mode"] == "Thang 4.0 (Việt Nam)":
                 st.session_state["feat_gpa_score_avg"] = gpa_4_to_100(st.session_state["feat_gpa_scale_4"])
+                st.session_state["feat_gpa_score_trend"] = trend_4_to_100(st.session_state["feat_gpa_trend_4"])
             student_input = {col: st.session_state[f"feat_{col}"] for col in FEATURE_COLS_32}
             try:
                 result = predict_student(student_input, model_name=selected_model)
@@ -809,7 +869,7 @@ def main():
             except Exception as err:
                 st.error(f"Đã xảy ra lỗi khi dự đoán: {err}")
 
-        # Hiển thị kết quả dự đoán kiểu Feed Card thân thiện
+        # Hiển thị kết quả dự đoán
         if "last_prediction" in st.session_state:
             res = st.session_state["last_prediction"]
             pred_label = res["predicted_label"]
@@ -825,11 +885,12 @@ def main():
                 f"""
                 <div class="fb-result-banner {res_cls}">
                   <span class="fb-status-badge {badge_cls}">{badge_icon} Kết quả phân loại từ {res['model_name']}</span>
-                  <h2 style="margin:0 0 0.3rem 0;font-size:1.35rem;color:#050505;">{rec['title']}</h2>
-                  <p style="margin:0;color:#65676B;font-size:0.92rem;">
-                    Xác suất lớp dự đoán: <b style="color:#050505;">{probs[pred_label]*100:.2f}%</b> &nbsp;•&nbsp;
-                    GPA đầu vào: <b style="color:#050505;">{gpa_100_to_4(st.session_state['feat_gpa_score_avg']):.2f}/4.00</b>
-                    ({st.session_state['feat_gpa_score_avg']:.1f}/100)
+                  <h2 style="margin:0 0 0.3rem 0;font-size:1.35rem;color:#3B1D2A;">{rec['title']}</h2>
+                  <p style="margin:0;color:#6B4F5B;font-size:0.92rem;">
+                    Xác suất lớp dự đoán: <b style="color:#3B1D2A;">{probs[pred_label]*100:.2f}%</b> &nbsp;•&nbsp;
+                    GPA: <b style="color:#3B1D2A;">{gpa_100_to_4(st.session_state['feat_gpa_score_avg']):.2f}/4.00</b>
+                    ({st.session_state['feat_gpa_score_avg']:.1f}/100) &nbsp;•&nbsp;
+                    Biến thiên: <b style="color:#3B1D2A;">{trend_100_to_4(st.session_state['feat_gpa_score_trend']):+.2f}/4.00</b>
                   </p>
                 </div>
                 """,
@@ -907,21 +968,21 @@ def main():
                 st.markdown(
                     f"""<div class="fb-result-banner fb-res-green" style="margin-bottom:0;">
                     <span class="fb-status-badge fb-badge-green">🟢 Green (0)</span><br/>
-                    <small style="color:#050505;">{ACTION_RECOMMENDATIONS['Green']['typical_profile']}</small></div>""",
+                    <small style="color:#3B1D2A;">{ACTION_RECOMMENDATIONS['Green']['typical_profile']}</small></div>""",
                     unsafe_allow_html=True,
                 )
             with c2:
                 st.markdown(
                     f"""<div class="fb-result-banner fb-res-amber" style="margin-bottom:0;">
                     <span class="fb-status-badge fb-badge-amber">🟠 Amber (1)</span><br/>
-                    <small style="color:#050505;">{ACTION_RECOMMENDATIONS['Amber']['typical_profile']}</small></div>""",
+                    <small style="color:#3B1D2A;">{ACTION_RECOMMENDATIONS['Amber']['typical_profile']}</small></div>""",
                     unsafe_allow_html=True,
                 )
             with c3:
                 st.markdown(
                     f"""<div class="fb-result-banner fb-res-red" style="margin-bottom:0;">
                     <span class="fb-status-badge fb-badge-red">🔴 Red (2)</span><br/>
-                    <small style="color:#050505;">{ACTION_RECOMMENDATIONS['Red']['typical_profile']}</small></div>""",
+                    <small style="color:#3B1D2A;">{ACTION_RECOMMENDATIONS['Red']['typical_profile']}</small></div>""",
                     unsafe_allow_html=True,
                 )
 

@@ -60,9 +60,11 @@ class TestStreamlitAppStage3(unittest.TestCase):
         # Default mode is Vietnam 4.0 scale
         self.assertEqual(at.session_state["gpa_scale_mode"], "Thang 4.0 (Việt Nam)")
 
-        # Enter GPA = 3.20 on 4.0 scale -> should convert to 80.0 / 100
+        # Enter GPA = 3.20 and GPA trend = -0.60 on 4.0 scale -> 80.0 and -15.0 on 100 scale
         at.number_input(key="feat_gpa_scale_4").set_value(3.20).run()
         self.assertAlmostEqual(float(at.session_state["feat_gpa_score_avg"]), 80.0, places=2)
+        at.number_input(key="feat_gpa_trend_4").set_value(-0.60).run()
+        self.assertAlmostEqual(float(at.session_state["feat_gpa_score_trend"]), -15.0, places=2)
 
         at.number_input(key="feat_stress_level_scale").set_value(9.5).run()
         at.number_input(key="feat_pass_rate").set_value(0.25).run()
