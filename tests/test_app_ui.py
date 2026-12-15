@@ -70,7 +70,18 @@ class TestStreamlitAppStage3(unittest.TestCase):
         at.number_input(key="feat_pass_rate").set_value(0.25).run()
         at.button[0].click().run()
         self.assertFalse(at.exception)
-        self.assertIn("last_prediction", at.session_state)
+        self.assertEqual(at.session_state["prediction_count"], 1)
+        first_res = at.session_state["last_prediction"]
+
+        # Edit inputs again and click Predict a second time -> must recalculate cleanly
+        at.number_input(key="feat_stress_level_scale").set_value(1.5).run()
+        at.number_input(key="feat_burnout_score").set_value(2.0).run()
+        at.number_input(key="feat_pass_rate").set_value(0.95).run()
+        at.button[0].click().run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["prediction_count"], 2)
+        second_res = at.session_state["last_prediction"]
+        self.assertNotEqual(first_res["probabilities"], second_res["probabilities"])
 
 
 if __name__ == "__main__":

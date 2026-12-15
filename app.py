@@ -7,8 +7,12 @@ Chạy ứng dụng:
     streamlit run app.py
 """
 
+from datetime import datetime
+
 import matplotlib
 matplotlib.use("Agg")
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
@@ -852,18 +856,35 @@ def main():
                                 )
 
         st.markdown("")
-        btn_col1, _ = st.columns([2.2, 4.4])
+        btn_col1, _ = st.columns([2.4, 4.2])
         with btn_col1:
-            predict_clicked = st.button("✨ Dự đoán mức cảnh báo (Predict)", type="primary", width="stretch")
+            predict_clicked = st.button("✨ Dự đoán / Tính lại (Predict)", type="primary", width="stretch")
+
+        # Đồng bộ GPA thang 4.0 -> thang 100 cho snapshot hiện tại
+        if st.session_state["gpa_scale_mode"] == "Thang 4.0 (Việt Nam)":
+            current_gpa_100 = gpa_4_to_100(st.session_state["feat_gpa_scale_4"])
+            current_trend_100 = trend_4_to_100(st.session_state["feat_gpa_trend_4"])
+        else:
+            current_gpa_100 = float(st.session_state["feat_gpa_score_avg"])
+            current_trend_100 = float(st.session_state["feat_gpa_score_trend"])
+
+        current_input = {col: st.session_state[f"feat_{col}"] for col in FEATURE_COLS_32}
+        current_input["gpa_score_avg"] = current_gpa_100
+        current_input["gpa_score_trend"] = current_trend_100
 
         if predict_clicked:
-            if st.session_state["gpa_scale_mode"] == "Thang 4.0 (Việt Nam)":
-                st.session_state["feat_gpa_score_avg"] = gpa_4_to_100(st.session_state["feat_gpa_scale_4"])
-                st.session_state["feat_gpa_score_trend"] = trend_4_to_100(st.session_state["feat_gpa_trend_4"])
-            student_input = {col: st.session_state[f"feat_{col}"] for col in FEATURE_COLS_32}
+            st.session_state["feat_gpa_score_avg"] = current_gpa_100
+            st.session_state["feat_gpa_score_trend"] = current_trend_100
             try:
-                result = predict_student(student_input, model_name=selected_model)
+                result = predict_student(current_input, model_name=selected_model)
+                run_no = int(st.session_state.get("prediction_count", 0)) + 1
+                st.session_state["prediction_count"] = run_no
+                result["run_number"] = run_no
+                result["predicted_at"] = datetime.now().strftime("%H:%M:%S")
                 st.session_state["last_prediction"] = result
+                st.session_state["last_prediction_input"] = dict(current_input)
+                st.session_state["last_prediction_model"] = selected_model
+                st.toast(f"Đã tính kết quả dự đoán (Lần #{run_no} • {result['predicted_label']})", icon="✨")
             except InputValidationError as err:
                 st.error(f"Dữ liệu đầu vào chưa hợp lệ: {err}")
             except Exception as err:
@@ -876,6 +897,14 @@ def main():
             probs = res["probabilities"]
             rec = res["recommendation"]
 
+            # Nhắc nhẹ nếu người dùng vừa sửa thông số hoặc đổi mô hình sau lần bấm trước
+            is_stale = (
+                st.session_state.get("last_prediction_input") != current_input
+                or st.session_state.get("last_prediction_model") != selected_model
+            )
+            if is_stale:
+                st.info("📝 Bạn vừa thay đổi thông tin sinh viên hoặc mô hình — hãy bấm **✨ Dự đoán / Tính lại (Predict)** để cập nhật kết quả mới nhé!")
+
             res_cls = {"Green": "fb-res-green", "Amber": "fb-res-amber", "Red": "fb-res-red"}[pred_label]
             badge_cls = {"Green": "fb-badge-green", "Amber": "fb-badge-amber", "Red": "fb-badge-red"}[pred_label]
             badge_icon = {"Green": "🟢", "Amber": "🟠", "Red": "🔴"}[pred_label]
@@ -884,13 +913,13 @@ def main():
             st.markdown(
                 f"""
                 <div class="fb-result-banner {res_cls}">
-                  <span class="fb-status-badge {badge_cls}">{badge_icon} Kết quả phân loại từ {res['model_name']}</span>
+                  <span class="fb-status-badge {badge_cls}">{badge_icon} Lần #{res.get('run_number', 1)} ({res.get('predicted_at', '')}) • {res['model_name']}</span>
                   <h2 style="margin:0 0 0.3rem 0;font-size:1.35rem;color:#3B1D2A;">{rec['title']}</h2>
                   <p style="margin:0;color:#6B4F5B;font-size:0.92rem;">
                     Xác suất lớp dự đoán: <b style="color:#3B1D2A;">{probs[pred_label]*100:.2f}%</b> &nbsp;•&nbsp;
-                    GPA: <b style="color:#3B1D2A;">{gpa_100_to_4(st.session_state['feat_gpa_score_avg']):.2f}/4.00</b>
-                    ({st.session_state['feat_gpa_score_avg']:.1f}/100) &nbsp;•&nbsp;
-                    Biến thiên: <b style="color:#3B1D2A;">{trend_100_to_4(st.session_state['feat_gpa_score_trend']):+.2f}/4.00</b>
+                    GPA: <b style="color:#3B1D2A;">{gpa_100_to_4(st.session_state['last_prediction_input']['gpa_score_avg']):.2f}/4.00</b>
+                    ({st.session_state['last_prediction_input']['gpa_score_avg']:.1f}/100) &nbsp;•&nbsp;
+                    Biến thiên: <b style="color:#3B1D2A;">{trend_100_to_4(st.session_state['last_prediction_input']['gpa_score_trend']):+.2f}/4.00</b>
                   </p>
                 </div>
                 """,
