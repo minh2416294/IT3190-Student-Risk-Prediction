@@ -1,0 +1,592 @@
+{
+  "generated_at": "2026-12-15T17:21:59",
+  "environment": {
+    "python": "3.13.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0",
+    "os": "Windows 11"
+  },
+  "dataset": {
+    "raw_rows": 289161,
+    "clean_rows": 286987,
+    "train_full_rows": 229589,
+    "test_rows": 57398,
+    "n_input_features": 32,
+    "seed": 42
+  },
+  "models": {
+    "HistGBDT (HGB-4)": {
+      "model_file": "artifacts\\models\\histgbdt.joblib",
+      "pipeline_family": "tree",
+      "file_size_bytes": 1089447,
+      "file_size_mb": 1.039,
+      "fit_time_sec": 7.4,
+      "hyperparameters": {
+        "categorical_features": "from_dtype",
+        "class_weight": {
+          "0": 1.0,
+          "1": 1.35,
+          "2": 1.05
+        },
+        "early_stopping": true,
+        "interaction_cst": null,
+        "l2_regularization": 2.0,
+        "learning_rate": 0.05,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 300,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 50,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "report_reference": {
+        "val_macro_f1": 0.9362,
+        "test_accuracy": 0.9382,
+        "test_macro_f1": 0.9348,
+        "f1_green": 0.9482,
+        "f1_amber": 0.9297,
+        "f1_red": 0.9264,
+        "recall_amber_pct": 92.75,
+        "recall_red_pct": 91.6,
+        "missed_risk_pct": 6.71,
+        "macro_roc_auc": 0.9917,
+        "report_fit_sec": 42.3
+      },
+      "actual_retrained": {
+        "accuracy": 0.9383,
+        "macro_f1": 0.9353,
+        "macro_precision": 0.9362,
+        "macro_recall": 0.9347,
+        "per_class": {
+          "Green": {
+            "precision": 0.9395,
+            "recall": 0.9572,
+            "f1": 0.9483,
+            "support": 30021
+          },
+          "Amber": {
+            "precision": 0.9307,
+            "recall": 0.932,
+            "f1": 0.9314,
+            "support": 4456
+          },
+          "Red": {
+            "precision": 0.9382,
+            "recall": 0.9148,
+            "f1": 0.9264,
+            "support": 22921
+          }
+        },
+        "macro_roc_auc": 0.9917,
+        "confusion_matrix": [
+          [
+            28736,
+            91,
+            1194
+          ],
+          [
+            115,
+            4153,
+            188
+          ],
+          [
+            1734,
+            218,
+            20969
+          ]
+        ],
+        "risk_miss_stats": {
+          "amber_to_green_count": 115,
+          "amber_to_green_pct": 2.5808,
+          "red_to_green_count": 1734,
+          "red_to_green_pct": 7.5651,
+          "risk_to_green_count": 1849,
+          "risk_to_green_pct": 6.7538
+        }
+      }
+    },
+    "Random Forest (RF-3)": {
+      "model_file": "artifacts\\models\\random_forest.joblib",
+      "pipeline_family": "tree",
+      "file_size_bytes": 39724856,
+      "file_size_mb": 37.885,
+      "fit_time_sec": 8.79,
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 150,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "report_reference": {
+        "val_macro_f1": 0.9338,
+        "test_accuracy": 0.936,
+        "test_macro_f1": 0.9323,
+        "f1_green": 0.9466,
+        "f1_amber": 0.9267,
+        "f1_red": 0.9236,
+        "recall_amber_pct": 91.88,
+        "recall_red_pct": 91.1,
+        "missed_risk_pct": 7.2,
+        "macro_roc_auc": 0.9908,
+        "report_fit_sec": 63.8
+      },
+      "actual_retrained": {
+        "accuracy": 0.9359,
+        "macro_f1": 0.9327,
+        "macro_precision": 0.9303,
+        "macro_recall": 0.9351,
+        "per_class": {
+          "Green": {
+            "precision": 0.9416,
+            "recall": 0.9508,
+            "f1": 0.9462,
+            "support": 30021
+          },
+          "Amber": {
+            "precision": 0.9173,
+            "recall": 0.9387,
+            "f1": 0.9279,
+            "support": 4456
+          },
+          "Red": {
+            "precision": 0.932,
+            "recall": 0.9158,
+            "f1": 0.9239,
+            "support": 22921
+          }
+        },
+        "macro_roc_auc": 0.9908,
+        "confusion_matrix": [
+          [
+            28545,
+            102,
+            1374
+          ],
+          [
+            116,
+            4183,
+            157
+          ],
+          [
+            1654,
+            275,
+            20992
+          ]
+        ],
+        "risk_miss_stats": {
+          "amber_to_green_count": 116,
+          "amber_to_green_pct": 2.6032,
+          "red_to_green_count": 1654,
+          "red_to_green_pct": 7.2161,
+          "risk_to_green_count": 1770,
+          "risk_to_green_pct": 6.4653
+        }
+      }
+    },
+    "ANN (ANN-3)": {
+      "model_file": "artifacts\\models\\ann.joblib",
+      "pipeline_family": "linear_nn",
+      "file_size_bytes": 330470,
+      "file_size_mb": 0.315,
+      "fit_time_sec": 29.94,
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "batch_size": 256,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": true,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": "(128, 64)",
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 50,
+        "momentum": 0.9,
+        "n_iter_no_change": 6,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "report_reference": {
+        "val_macro_f1": 0.9325,
+        "test_accuracy": 0.9364,
+        "test_macro_f1": 0.9311,
+        "f1_green": 0.947,
+        "f1_amber": 0.9211,
+        "f1_red": 0.9253,
+        "recall_amber_pct": 90.08,
+        "recall_red_pct": 91.98,
+        "missed_risk_pct": 6.71,
+        "macro_roc_auc": 0.9912,
+        "report_fit_sec": 55.6
+      },
+      "actual_retrained": {
+        "accuracy": 0.9364,
+        "macro_f1": 0.9311,
+        "macro_precision": 0.9376,
+        "macro_recall": 0.925,
+        "per_class": {
+          "Green": {
+            "precision": 0.9398,
+            "recall": 0.9544,
+            "f1": 0.947,
+            "support": 30021
+          },
+          "Amber": {
+            "precision": 0.9423,
+            "recall": 0.9008,
+            "f1": 0.9211,
+            "support": 4456
+          },
+          "Red": {
+            "precision": 0.9308,
+            "recall": 0.9198,
+            "f1": 0.9253,
+            "support": 22921
+          }
+        },
+        "macro_roc_auc": 0.9912,
+        "confusion_matrix": [
+          [
+            28651,
+            65,
+            1305
+          ],
+          [
+            179,
+            4014,
+            263
+          ],
+          [
+            1657,
+            181,
+            21083
+          ]
+        ],
+        "risk_miss_stats": {
+          "amber_to_green_count": 179,
+          "amber_to_green_pct": 4.0171,
+          "red_to_green_count": 1657,
+          "red_to_green_pct": 7.2292,
+          "risk_to_green_count": 1836,
+          "risk_to_green_pct": 6.7064
+        }
+      }
+    },
+    "Decision Tree (balanced)": {
+      "model_file": "artifacts\\models\\decision_tree.joblib",
+      "pipeline_family": "tree",
+      "file_size_bytes": 216177,
+      "file_size_mb": 0.206,
+      "fit_time_sec": 3.58,
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 15,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "report_reference": {
+        "val_macro_f1": 0.9122,
+        "test_accuracy": 0.9187,
+        "test_macro_f1": 0.9129,
+        "f1_green": 0.9318,
+        "f1_amber": 0.9023,
+        "f1_red": 0.9048,
+        "missed_risk_pct": 7.27,
+        "macro_roc_auc": 0.9598,
+        "report_fit_sec": 11.2
+      },
+      "actual_retrained": {
+        "accuracy": 0.9183,
+        "macro_f1": 0.9127,
+        "macro_precision": 0.909,
+        "macro_recall": 0.9166,
+        "per_class": {
+          "Green": {
+            "precision": 0.9331,
+            "recall": 0.9296,
+            "f1": 0.9314,
+            "support": 30021
+          },
+          "Amber": {
+            "precision": 0.889,
+            "recall": 0.9163,
+            "f1": 0.9024,
+            "support": 4456
+          },
+          "Red": {
+            "precision": 0.9048,
+            "recall": 0.9039,
+            "f1": 0.9043,
+            "support": 22921
+          }
+        },
+        "macro_roc_auc": 0.9596,
+        "confusion_matrix": [
+          [
+            27907,
+            181,
+            1933
+          ],
+          [
+            126,
+            4083,
+            247
+          ],
+          [
+            1874,
+            329,
+            20718
+          ]
+        ],
+        "risk_miss_stats": {
+          "amber_to_green_count": 126,
+          "amber_to_green_pct": 2.8276,
+          "red_to_green_count": 1874,
+          "red_to_green_pct": 8.1759,
+          "risk_to_green_count": 2000,
+          "risk_to_green_pct": 7.3054
+        }
+      }
+    },
+    "Logistic Regression": {
+      "model_file": "artifacts\\models\\logistic_regression.joblib",
+      "pipeline_family": "linear_nn",
+      "file_size_bytes": 4507,
+      "file_size_mb": 0.004,
+      "fit_time_sec": 3.21,
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 500,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "report_reference": {
+        "val_macro_f1": 0.8916,
+        "test_accuracy": 0.9137,
+        "test_macro_f1": 0.8888,
+        "f1_green": 0.9282,
+        "f1_amber": 0.8296,
+        "f1_red": 0.9086,
+        "missed_risk_pct": 10.17,
+        "macro_roc_auc": 0.9742,
+        "report_fit_sec": 9.0
+      },
+      "actual_retrained": {
+        "accuracy": 0.9137,
+        "macro_f1": 0.8888,
+        "macro_precision": 0.9294,
+        "macro_recall": 0.8599,
+        "per_class": {
+          "Green": {
+            "precision": 0.9107,
+            "recall": 0.9463,
+            "f1": 0.9282,
+            "support": 30021
+          },
+          "Amber": {
+            "precision": 0.9677,
+            "recall": 0.726,
+            "f1": 0.8296,
+            "support": 4456
+          },
+          "Red": {
+            "precision": 0.9098,
+            "recall": 0.9074,
+            "f1": 0.9086,
+            "support": 22921
+          }
+        },
+        "macro_roc_auc": 0.9742,
+        "confusion_matrix": [
+          [
+            28410,
+            4,
+            1607
+          ],
+          [
+            767,
+            3235,
+            454
+          ],
+          [
+            2018,
+            104,
+            20799
+          ]
+        ],
+        "risk_miss_stats": {
+          "amber_to_green_count": 767,
+          "amber_to_green_pct": 17.2127,
+          "red_to_green_count": 2018,
+          "red_to_green_pct": 8.8042,
+          "risk_to_green_count": 2785,
+          "risk_to_green_pct": 10.1728
+        }
+      }
+    }
+  },
+  "post_export_verification": {
+    "all_passed": true,
+    "per_model": {
+      "HistGBDT (HGB-4)": {
+        "passed": true,
+        "pred_exact_match_test": true,
+        "prob_max_abs_diff_test": 0.0,
+        "valid_labels": true,
+        "valid_proba_shape": true,
+        "valid_proba_sum": true,
+        "sample_6_students_ok": true,
+        "sample_preds": [
+          "Green",
+          "Green",
+          "Amber",
+          "Amber",
+          "Red",
+          "Red"
+        ],
+        "missing_column_rejected": true,
+        "missing_column_error": "ValueError: columns are missing: {'study_efficiency', 'grade_trajectory_gap', 'gpa_score_avg'}",
+        "invalid_dtype_rejected": true,
+        "invalid_dtype_error": "TypeError: unsupported operand type(s) for -: 'str' and 'float'"
+      },
+      "Random Forest (RF-3)": {
+        "passed": true,
+        "pred_exact_match_test": true,
+        "prob_max_abs_diff_test": 5.551115123125783e-16,
+        "valid_labels": true,
+        "valid_proba_shape": true,
+        "valid_proba_sum": true,
+        "sample_6_students_ok": true,
+        "sample_preds": [
+          "Green",
+          "Green",
+          "Amber",
+          "Amber",
+          "Red",
+          "Red"
+        ],
+        "missing_column_rejected": true,
+        "missing_column_error": "ValueError: columns are missing: {'study_efficiency', 'grade_trajectory_gap', 'gpa_score_avg'}",
+        "invalid_dtype_rejected": true,
+        "invalid_dtype_error": "TypeError: unsupported operand type(s) for -: 'str' and 'float'"
+      },
+      "ANN (ANN-3)": {
+        "passed": true,
+        "pred_exact_match_test": true,
+        "prob_max_abs_diff_test": 0.0,
+        "valid_labels": true,
+        "valid_proba_shape": true,
+        "valid_proba_sum": true,
+        "sample_6_students_ok": true,
+        "sample_preds": [
+          "Green",
+          "Green",
+          "Amber",
+          "Amber",
+          "Red",
+          "Red"
+        ],
+        "missing_column_rejected": true,
+        "missing_column_error": "ValueError: columns are missing: {'study_efficiency', 'grade_trajectory_gap', 'gpa_score_avg'}",
+        "invalid_dtype_rejected": true,
+        "invalid_dtype_error": "TypeError: unsupported operand type(s) for -: 'str' and 'float'"
+      },
+      "Decision Tree (balanced)": {
+        "passed": true,
+        "pred_exact_match_test": true,
+        "prob_max_abs_diff_test": 0.0,
+        "valid_labels": true,
+        "valid_proba_shape": true,
+        "valid_proba_sum": true,
+        "sample_6_students_ok": true,
+        "sample_preds": [
+          "Green",
+          "Green",
+          "Amber",
+          "Amber",
+          "Red",
+          "Red"
+        ],
+        "missing_column_rejected": true,
+        "missing_column_error": "ValueError: columns are missing: {'study_efficiency', 'grade_trajectory_gap', 'gpa_score_avg'}",
+        "invalid_dtype_rejected": true,
+        "invalid_dtype_error": "TypeError: unsupported operand type(s) for -: 'str' and 'float'"
+      },
+      "Logistic Regression": {
+        "passed": true,
+        "pred_exact_match_test": true,
+        "prob_max_abs_diff_test": 0.0,
+        "valid_labels": true,
+        "valid_proba_shape": true,
+        "valid_proba_sum": true,
+        "sample_6_students_ok": true,
+        "sample_preds": [
+          "Green",
+          "Green",
+          "Amber",
+          "Amber",
+          "Red",
+          "Red"
+        ],
+        "missing_column_rejected": true,
+        "missing_column_error": "ValueError: columns are missing: {'study_efficiency', 'grade_trajectory_gap', 'gpa_score_avg'}",
+        "invalid_dtype_rejected": true,
+        "invalid_dtype_error": "TypeError: unsupported operand type(s) for -: 'str' and 'float'"
+      }
+    }
+  },
+  "total_runtime_sec": 60.06
+}

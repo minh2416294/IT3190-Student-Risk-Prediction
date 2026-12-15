@@ -1,0 +1,33 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets & local configuration
+.env
+.env.*
+.streamlit/secrets.toml
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+~$*.docx
+.vscode/
+.idea/
+
+# Large raw dataset & report binary (kept locally, not pushed to GitHub)
+final_student_dataset.csv
+*.pdf
