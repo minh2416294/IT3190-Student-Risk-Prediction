@@ -160,7 +160,7 @@ def build_sample_students_payload(
             (
                 f"{cls_name.lower()}_borderline",
                 border_pos,
-                f"Hồ sơ mẫu {cls_name} vùng cận ranh giới (từ tập Test)",
+                f"Hồ sơ mẫu {cls_name} ít điển hình hơn (từ tập Test)",
             ),
         ]:
             samples.append(

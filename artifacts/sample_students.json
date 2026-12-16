@@ -77,7 +77,7 @@
     },
     {
       "id": "green_borderline",
-      "label": "Hồ sơ mẫu Green vùng cận ranh giới (từ tập Test)",
+      "label": "Hồ sơ mẫu Green ít điển hình hơn (từ tập Test)",
       "true_class_id": 0,
       "true_class_name": "Green",
       "features": {
@@ -157,7 +157,7 @@
     },
     {
       "id": "amber_borderline",
-      "label": "Hồ sơ mẫu Amber vùng cận ranh giới (từ tập Test)",
+      "label": "Hồ sơ mẫu Amber ít điển hình hơn (từ tập Test)",
       "true_class_id": 1,
       "true_class_name": "Amber",
       "features": {
@@ -237,7 +237,7 @@
     },
     {
       "id": "red_borderline",
-      "label": "Hồ sơ mẫu Red vùng cận ranh giới (từ tập Test)",
+      "label": "Hồ sơ mẫu Red ít điển hình hơn (từ tập Test)",
       "true_class_id": 2,
       "true_class_name": "Red",
       "features": {
