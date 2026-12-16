@@ -23,6 +23,19 @@ class TestStreamlitAppStage3(unittest.TestCase):
         at.run()
         self.assertFalse(at.exception, f"App raised exception: {at.exception}")
 
+    def test_05_predict_in_thang_100_mode(self):
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        at.radio(key="gpa_scale_mode").set_value("Thang 100 (Gốc dữ liệu)").run()
+        self.assertFalse(at.exception)
+        at.number_input(key="feat_gpa_score_avg").set_value(72.3).run()
+        self.assertFalse(at.exception)
+
+        at.button[0].click().run()
+        self.assertFalse(at.exception, f"Predict in Thang 100 raised: {at.exception}")
+        self.assertEqual(at.session_state["prediction_count"], 1)
+        self.assertAlmostEqual(float(at.session_state["last_prediction_input"]["gpa_score_avg"]), 72.3, places=2)
+
     def test_02_predict_all_5_models_and_3_sample_classes(self):
         at = AppTest.from_file(APP_PATH, default_timeout=30)
         at.run()

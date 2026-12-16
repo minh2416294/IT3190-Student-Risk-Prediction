@@ -872,8 +872,9 @@ def main():
         current_input["gpa_score_trend"] = current_trend_100
 
         if predict_clicked:
-            st.session_state["feat_gpa_score_avg"] = current_gpa_100
-            st.session_state["feat_gpa_score_trend"] = current_trend_100
+            if st.session_state["gpa_scale_mode"] == "Thang 4.0 (Việt Nam)":
+                st.session_state["feat_gpa_score_avg"] = current_gpa_100
+                st.session_state["feat_gpa_score_trend"] = current_trend_100
             try:
                 result = predict_student(current_input, model_name=selected_model)
                 run_no = int(st.session_state.get("prediction_count", 0)) + 1
