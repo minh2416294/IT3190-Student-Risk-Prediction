@@ -7,7 +7,7 @@ Chạy ứng dụng:
     streamlit run app.py
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 import matplotlib
 matplotlib.use("Agg")
@@ -882,7 +882,7 @@ def main():
                 run_no = int(st.session_state.get("prediction_count", 0)) + 1
                 st.session_state["prediction_count"] = run_no
                 result["run_number"] = run_no
-                result["predicted_at"] = datetime.now().strftime("%H:%M:%S")
+                result["predicted_at"] = datetime.now(timezone(timedelta(hours=7))).strftime("%H:%M:%S")
                 st.session_state["last_prediction"] = result
                 st.session_state["last_prediction_input"] = dict(current_input)
                 st.session_state["last_prediction_model"] = selected_model

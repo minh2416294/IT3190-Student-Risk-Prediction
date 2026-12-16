@@ -8,6 +8,7 @@ Verifies:
 """
 
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
@@ -82,6 +83,19 @@ class TestStreamlitAppStage3(unittest.TestCase):
         self.assertEqual(at.session_state["prediction_count"], 2)
         second_res = at.session_state["last_prediction"]
         self.assertNotEqual(first_res["probabilities"], second_res["probabilities"])
+
+    def test_04_predicted_at_is_vietnam_time(self):
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        at.button[0].click().run()
+        self.assertFalse(at.exception)
+
+        shown = datetime.strptime(at.session_state["last_prediction"]["predicted_at"], "%H:%M:%S")
+        vn_now = datetime.now(timezone(timedelta(hours=7)))
+        shown_sec = shown.hour * 3600 + shown.minute * 60 + shown.second
+        vn_sec = vn_now.hour * 3600 + vn_now.minute * 60 + vn_now.second
+        gap = abs(vn_sec - shown_sec)
+        self.assertLess(min(gap, 86400 - gap), 120)
 
 
 if __name__ == "__main__":
