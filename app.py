@@ -553,7 +553,7 @@ def plot_models_comparison_chart(metrics_models: dict):
     ax.set_yticklabels(names, fontsize=9.5, fontweight="bold", color="#3B1D2A")
     ax.invert_yaxis()
     ax.set_xlim(0.84, 0.96)
-    ax.set_xlabel("Test Macro-F1 (thực tế sau huấn luyện lại)", fontsize=9.5, fontweight="bold", color="#831843")
+    ax.set_xlabel("Test Macro-F1 (thực tế sau huấn luyện lại, trục bắt đầu từ 0.84)", fontsize=9.5, fontweight="bold", color="#831843")
     ax.set_title("So sánh Macro-F1 thực tế của 5 mô hình trên tập Test (57,398 mẫu)", fontsize=11, fontweight="bold", color="#831843", pad=10)
     for i, v in enumerate(actual_f1):
         ax.text(v + 0.0015, i, f"{v:.4f}", va="center", fontsize=9.5, fontweight="bold", color="#3B1D2A")
@@ -732,6 +732,9 @@ def main():
             unsafe_allow_html=True,
         )
 
+        st.caption(
+            "Form dành cho cố vấn học tập. Các chỉ số trong tab Hành vi LMS lấy từ hệ thống học trực tuyến của trường, sinh viên không tự khai được."
+        )
         # 6 tab nhập 32 đặc trưng
         group_tabs = st.tabs([g[0] for g in FEATURE_GROUPS])
         for g_tab, (g_title, fields) in zip(group_tabs, FEATURE_GROUPS):
@@ -743,7 +746,7 @@ def main():
                             options=["Thang 4.0 (Việt Nam)", "Thang 100 (Gốc dữ liệu)"],
                             horizontal=True,
                             key="gpa_scale_mode",
-                            help="Chọn Thang 4.0 để nhập GPA (0.00–4.00) và Biến thiên GPA (-3.99 đến +3.99); hệ thống tự quy đổi sang thang 100 (× 25) khi dự đoán.",
+                            help="Chọn Thang 4.0 để nhập GPA (0.00–4.00) và Biến thiên GPA (-3.99 đến +3.99); hệ thống tự quy đổi sang thang 100 (× 25) khi dự đoán. Cách quy đổi tuyến tính này do web tự đặt để dễ nhập, không có trong báo cáo; mô hình luôn dùng điểm thang 100 của dữ liệu gốc.",
                         )
 
                     cols_ui = st.columns(2)
