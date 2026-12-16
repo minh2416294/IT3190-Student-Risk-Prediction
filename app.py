@@ -44,6 +44,9 @@ st.markdown(
       html, body, [class*="css"], button, input, select, textarea, h1, h2, h3, h4, p, div, span, label {
         font-family: Arial, Helvetica, sans-serif !important;
       }
+      [data-testid="stIconMaterial"] {
+        font-family: "Material Symbols Rounded" !important;
+      }
       html, body, [class*="css"] {
         color: #3B1D2A;
       }
