@@ -54,6 +54,18 @@ class TestStreamlitAppStage3(unittest.TestCase):
             self.assertIn(res["predicted_label"], CLASS_NAMES)
             self.assertAlmostEqual(sum(res["probabilities"].values()), 1.0, places=6)
 
+    def test_08_overview_table_shows_report_miss_rate(self):
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        self.assertFalse(at.exception)
+
+        table = at.dataframe[0].value
+        report_col = "Bỏ sót R/A→G (Báo cáo PDF, %)"
+        self.assertIn(report_col, table.columns)
+        by_model = table.set_index("Mô hình")[report_col]
+        self.assertAlmostEqual(float(by_model["HistGBDT (HGB-4)"]), 6.71, places=2)
+        self.assertAlmostEqual(float(by_model["Random Forest (RF-3)"]), 7.20, places=2)
+
     def test_03_gpa_scale_4_conversion_and_manual_predict(self):
         at = AppTest.from_file(APP_PATH, default_timeout=30)
         at.run()

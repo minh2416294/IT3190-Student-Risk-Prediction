@@ -1019,7 +1019,10 @@ def main():
             st.subheader("2. Bảng Macro-F1 thực tế của 5 mô hình hỗ trợ")
             st.caption(
                 f"Nguồn: `artifacts/model_metrics.json` "
-                f"(Python {metrics_data['environment']['python']}, scikit-learn {metrics_data['environment']['scikit_learn']})."
+                f"(Python {metrics_data['environment']['python']}, scikit-learn {metrics_data['environment']['scikit_learn']}). "
+                "Mô hình trên web được train lại với phiên bản này, còn báo cáo PDF dùng scikit-learn 1.6, "
+                "nên số thực tế lệch so với báo cáo, có cột đổi cả thứ hạng (tỷ lệ bỏ sót R/A→G). "
+                "Các cột ghi \"Báo cáo PDF\" là số trong báo cáo, và kết luận của báo cáo dựa trên các cột này."
             )
 
             rows = []
@@ -1035,7 +1038,8 @@ def main():
                         "Accuracy (Thực tế)": round(act["accuracy"], 4),
                         "F1 Amber (Thực tế)": round(act["per_class"]["Amber"]["f1"], 4),
                         "Macro ROC-AUC": round(act["macro_roc_auc"], 4),
-                        "Bỏ sót R/A→G (%)": round(act["risk_miss_stats"]["risk_to_green_pct"], 2),
+                        "Bỏ sót R/A→G (Thực tế, %)": round(act["risk_miss_stats"]["risk_to_green_pct"], 2),
+                        "Bỏ sót R/A→G (Báo cáo PDF, %)": round(ref["missed_risk_pct"], 2),
                         "Dung lượng (MB)": info["file_size_mb"],
                     }
                 )
