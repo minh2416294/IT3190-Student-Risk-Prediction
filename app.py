@@ -579,6 +579,8 @@ def main():
     available_models = get_available_models()
 
     init_form_state(feature_stats)
+    for gpa_key in ("feat_gpa_score_avg", "feat_gpa_score_trend", "feat_gpa_scale_4", "feat_gpa_trend_4"):
+        st.session_state[gpa_key] = st.session_state[gpa_key]
 
     # --------------------------------------------------------------------------
     # TOP NAVBAR HỒNG PASTEL DỄ THƯƠNG
@@ -859,22 +861,9 @@ def main():
         with btn_col1:
             predict_clicked = st.button("✨ Dự đoán / Tính lại (Predict)", type="primary", width="stretch")
 
-        # Đồng bộ GPA thang 4.0 -> thang 100 cho snapshot hiện tại
-        if st.session_state["gpa_scale_mode"] == "Thang 4.0 (Việt Nam)":
-            current_gpa_100 = gpa_4_to_100(st.session_state["feat_gpa_scale_4"])
-            current_trend_100 = trend_4_to_100(st.session_state["feat_gpa_trend_4"])
-        else:
-            current_gpa_100 = float(st.session_state["feat_gpa_score_avg"])
-            current_trend_100 = float(st.session_state["feat_gpa_score_trend"])
-
         current_input = {col: st.session_state[f"feat_{col}"] for col in FEATURE_COLS_32}
-        current_input["gpa_score_avg"] = current_gpa_100
-        current_input["gpa_score_trend"] = current_trend_100
 
         if predict_clicked:
-            if st.session_state["gpa_scale_mode"] == "Thang 4.0 (Việt Nam)":
-                st.session_state["feat_gpa_score_avg"] = current_gpa_100
-                st.session_state["feat_gpa_score_trend"] = current_trend_100
             try:
                 result = predict_student(current_input, model_name=selected_model)
                 run_no = int(st.session_state.get("prediction_count", 0)) + 1

@@ -36,6 +36,57 @@ class TestStreamlitAppStage3(unittest.TestCase):
         self.assertEqual(at.session_state["prediction_count"], 1)
         self.assertAlmostEqual(float(at.session_state["last_prediction_input"]["gpa_score_avg"]), 72.3, places=2)
 
+    def test_06_gpa_4_field_keeps_value_after_scale_switch(self):
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        at.number_input(key="feat_gpa_scale_4").set_value(3.20).run()
+        at.number_input(key="feat_gpa_trend_4").set_value(-0.60).run()
+        at.radio(key="gpa_scale_mode").set_value("Thang 100 (Gốc dữ liệu)").run()
+        at.number_input(key="feat_stress_level_scale").set_value(6.0).run()
+        at.radio(key="gpa_scale_mode").set_value("Thang 4.0 (Việt Nam)").run()
+        self.assertFalse(at.exception)
+
+        proto = at.number_input(key="feat_gpa_scale_4").proto
+        shown_in_browser = proto.value if proto.set_value else proto.default
+        self.assertAlmostEqual(shown_in_browser, 3.20, places=2)
+        trend_proto = at.number_input(key="feat_gpa_trend_4").proto
+        trend_shown = trend_proto.value if trend_proto.set_value else trend_proto.default
+        self.assertAlmostEqual(trend_shown, -0.60, places=2)
+
+        at.button[0].click().run()
+        self.assertFalse(at.exception)
+        self.assertAlmostEqual(float(at.session_state["last_prediction_input"]["gpa_score_avg"]), 80.0, places=2)
+        self.assertAlmostEqual(float(at.session_state["last_prediction_input"]["gpa_score_trend"]), -15.0, places=2)
+
+    def test_07_sample_gpa_reaches_model_unrounded(self):
+        label = "Hồ sơ mẫu Green điển hình (từ tập Test)"
+        stored = next(s for s in load_sample_students()["samples"] if s["label"] == label)["features"]
+
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        at.sidebar.selectbox[1].select(label).run()
+        at.sidebar.button[0].click().run()
+        at.button[0].click().run()
+        self.assertFalse(at.exception)
+
+        sent = at.session_state["last_prediction_input"]
+        self.assertAlmostEqual(float(sent["gpa_score_avg"]), float(stored["gpa_score_avg"]), places=6)
+        self.assertAlmostEqual(float(sent["gpa_score_trend"]), float(stored["gpa_score_trend"]), places=6)
+
+    def test_10_gpa_100_edit_reaches_model_after_switch_to_4(self):
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        at.radio(key="gpa_scale_mode").set_value("Thang 100 (Gốc dữ liệu)").run()
+        at.number_input(key="feat_gpa_score_avg").set_value(50.0).run()
+        at.number_input(key="feat_gpa_score_trend").set_value(-20.0).run()
+        at.radio(key="gpa_scale_mode").set_value("Thang 4.0 (Việt Nam)").run()
+        at.button[0].click().run()
+        self.assertFalse(at.exception)
+
+        sent = at.session_state["last_prediction_input"]
+        self.assertAlmostEqual(float(sent["gpa_score_avg"]), 50.0, places=2)
+        self.assertAlmostEqual(float(sent["gpa_score_trend"]), -20.0, places=2)
+
     def test_02_predict_all_5_models_and_3_sample_classes(self):
         at = AppTest.from_file(APP_PATH, default_timeout=30)
         at.run()
