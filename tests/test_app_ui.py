@@ -18,6 +18,20 @@ APP_PATH = str(Path(__file__).resolve().parent.parent / "app.py")
 
 
 class TestStreamlitAppStage3(unittest.TestCase):
+    def test_09_warns_when_input_is_outside_training_range(self):
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        self.assertEqual(len(at.warning), 0)
+
+        at.number_input(key="feat_sleep_hours_per_day").set_value(0.0).run()
+        self.assertFalse(at.exception)
+        self.assertEqual(len(at.warning), 1)
+        self.assertIn("Số giờ ngủ trung bình mỗi ngày", at.warning[0].value)
+
+        at.button[0].click().run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["prediction_count"], 1)
+
     def test_01_app_loads_without_exception(self):
         at = AppTest.from_file(APP_PATH, default_timeout=30)
         at.run()

@@ -854,6 +854,20 @@ def main():
                                     help=help_text,
                                 )
 
+        out_of_range = []
+        for _group_title, fields in FEATURE_GROUPS:
+            for col_name, label_vi, _help_text in fields:
+                value = st.session_state[f"feat_{col_name}"]
+                low, high = feature_stats[col_name]["min"], feature_stats[col_name]["max"]
+                if not low <= value <= high:
+                    out_of_range.append(f"{label_vi} ({value:g}; dữ liệu huấn luyện: {low:g} đến {high:g})")
+        if out_of_range:
+            st.warning(
+                "Một số giá trị nằm ngoài khoảng của dữ liệu huấn luyện: "
+                + "; ".join(out_of_range)
+                + ". Mô hình vẫn dự đoán, nhưng kết quả cho hồ sơ này có thể kém tin cậy."
+            )
+
         st.markdown("")
         btn_col1, _ = st.columns([2.4, 4.2])
         with btn_col1:
